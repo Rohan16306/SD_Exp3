@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Student Management</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+    <nav class="navbar glass-navbar">
+        <div class="nav-brand">
+            <h2>StudentManager</h2>
+        </div>
+        <div class="nav-user">
+            <span id="welcomeMessage">Welcome, Admin</span>
+            <button id="logoutBtn" class="btn btn-outline">Logout</button>
+        </div>
+    </nav>
+
+    <main class="dashboard-container">
+        <div class="dashboard-header">
+            <h2>Students</h2>
+            <button id="addStudentBtn" class="btn btn-primary">+ Add Student</button>
+        </div>
+        
+        <div class="glass-card table-container">
+            <table id="studentsTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Course</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="studentsBody">
+                    <!-- Student rows will be injected here via JS -->
+                </tbody>
+            </table>
+            <div id="emptyState" class="empty-state hidden">
+                <p>No students found. Add your first student!</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Add Student Modal -->
+    <div id="addStudentModal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="glass-card modal-content">
+            <div class="modal-header">
+                <h3>Add New Student</h3>
+                <button id="closeModalBtn" class="close-btn">&times;</button>
+            </div>
+            <form id="addStudentForm" class="modal-form">
+                <div class="form-group">
+                    <label for="studentName">Full Name</label>
+                    <input type="text" id="studentName" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label for="studentEmail">Email</label>
+                    <input type="email" id="studentEmail" required placeholder="john@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="studentCourse">Course</label>
+                    <input type="text" id="studentCourse" required placeholder="Computer Science">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" id="cancelAddBtn" class="btn btn-ghost">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Student</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
